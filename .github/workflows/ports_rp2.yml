@@ -39,5 +39,3 @@ jobs:
       with:
         name: RPI_PICO_W
         path: artifact_out/firmware.uf2
-
-
