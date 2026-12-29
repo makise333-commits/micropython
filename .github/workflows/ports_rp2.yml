@@ -32,7 +32,6 @@ jobs:
     - name: Build RPI_PICO_W for artifact
       run: |
         set -e
-        source tools/ci.sh && rp2_setup
         make -C mpy-cross -j$(nproc)
         make -C ports/rp2 BOARD=RPI_PICO_W submodules
         make -C ports/rp2 BOARD=RPI_PICO_W CFLAGS_EXTRA="-DMICROPY_HW_ENABLE_UART_REPL=1" -j$(nproc)
@@ -44,5 +43,6 @@ jobs:
       with:
         name: RPI_PICO_W
         path: artifact_out/*
+
 
 
