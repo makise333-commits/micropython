@@ -29,13 +29,16 @@ jobs:
         path: 'micropython repo'
     - name: Install packages
       run: tools/ci.sh rp2_setup
-    - name: Build
-      run: tools/ci.sh rp2_build
     - name: Build RPI_PICO_W for artifact
-      run: make -C ports/rp2 BOARD=RPI_PICO_W -j$(nproc)
+      run: |
+        git submodule update --init lib/pico-sdk lib/tinyusb lib/cyw43-driver lib/lwip lib/mbedtls
+        make -C ports/rp2 BOARD=RPI_PICO_W submodules
+        make -C ports/rp2 BOARD=RPI_PICO_W -j$(nproc)
+        mkdir -p artifact_out && find ports/rp2 -name "firmware.uf2" -exec cp {} artifact_out/ \;
     - name: Upload RPI_PICO_W
       uses: actions/upload-artifact@v4
       with:
         name: RPI_PICO_W
-        path: ports/rp2/build-RPI_PICO_W/firmware.uf2
+        path: artifact_out/firmware.uf2
+
 
