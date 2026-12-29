@@ -31,13 +31,18 @@ jobs:
       run: tools/ci.sh rp2_setup
     - name: Build RPI_PICO_W for artifact
       run: |
+        set -e
+        source tools/ci.sh && rp2_setup
         make -C mpy-cross -j$(nproc)
         make -C ports/rp2 BOARD=RPI_PICO_W submodules
         make -C ports/rp2 BOARD=RPI_PICO_W CFLAGS_EXTRA="-DMICROPY_HW_ENABLE_UART_REPL=1" -j$(nproc)
-        mkdir -p artifact_out && find ports/rp2 -name "*.uf2" -exec cp {} artifact_out/ \;
+        mkdir -p artifact_out
+        find . -maxdepth 5 \( -name "*.uf2" -o -name "firmware.bin" -o -name "firmware.elf" \) -exec cp {} artifact_out/ \;
+        ls -la artifact_out/
     - name: Upload RPI_PICO_W
       uses: actions/upload-artifact@v4
       with:
         name: RPI_PICO_W
-        path: artifact_out/*.uf2
+        path: artifact_out/*
+
 
