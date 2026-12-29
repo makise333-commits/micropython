@@ -31,9 +31,8 @@ jobs:
       run: tools/ci.sh rp2_setup
     - name: Build RPI_PICO_W for artifact
       run: |
-        git submodule update --init lib/pico-sdk lib/tinyusb lib/cyw43-driver lib/lwip lib/mbedtls
         make -C ports/rp2 BOARD=RPI_PICO_W submodules
-        make -C ports/rp2 BOARD=RPI_PICO_W -j$(nproc)
+        make -C ports/rp2 BOARD=RPI_PICO_W CFLAGS_EXTRA="-DMICROPY_HW_ENABLE_USBDEV=0 -DMICROPY_HW_ENABLE_UART_REPL=1" -j$(nproc)
         mkdir -p artifact_out && find ports/rp2 -name "firmware.uf2" -exec cp {} artifact_out/ \;
     - name: Upload RPI_PICO_W
       uses: actions/upload-artifact@v4
