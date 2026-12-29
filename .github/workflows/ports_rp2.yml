@@ -35,14 +35,14 @@ jobs:
         make -C mpy-cross -j$(nproc)
         make -C ports/rp2 BOARD=RPI_PICO_W submodules
         make -C ports/rp2 BOARD=RPI_PICO_W CFLAGS_EXTRA="-DMICROPY_HW_ENABLE_UART_REPL=1" -j$(nproc)
-        mkdir -p artifact_out
-        find ports/rp2 \( -name "*.uf2" -o -name "firmware.bin" -o -name "firmware.elf" \) -exec cp {} artifact_out/ \;
-        ls -la artifact_out/
     - name: Upload RPI_PICO_W
       uses: actions/upload-artifact@v4
       with:
         name: RPI_PICO_W
-        path: artifact_out/*
+        path: |
+          **/firmware.uf2
+          **/firmware.bin
+          **/firmware.elf
 
 
 
